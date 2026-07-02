@@ -1,0 +1,40 @@
+[project]
+name = "rag"
+version = "0.1.0"
+description = "CLI RAG application for local document Q&A with OpenAI and PostgreSQL/pgvector"
+readme = "README.md"
+authors = [
+    { name = "Anand Yadav", email = "anandryadav@aol.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openai>=2.44.0",
+    "pgvector>=0.4.2",
+    "psycopg[binary]>=3.3.4",
+    "pydantic-settings>=2.14.2",
+    "sqlalchemy>=2.0.51",
+    "typer>=0.26.8",
+]
+
+[project.scripts]
+rag = "rag.cli.main:app"
+
+[build-system]
+requires = ["uv_build>=0.10.9,<0.11.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-m 'not integration'"
+markers = [
+    "integration: tests requiring live PostgreSQL (run with pytest -m integration)",
+]
+
+[tool.uv]
+package = true
